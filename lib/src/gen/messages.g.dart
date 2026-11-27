@@ -81,6 +81,10 @@ abstract class DynamicColorFfiPluginApiForNativeInterop {
       pigeon_native.pigeon_getInstance_DynamicColorFfiPluginApi(channelName: channelName);
 
   Int32List? getCorePalette();
+
+  Int32List? getTonalPalettes();
+
+  bool isDynamicColorAvailable();
 }
 
 class DynamicColorFfiPluginApi {
@@ -154,5 +158,47 @@ class DynamicColorFfiPluginApi {
     )
     ;
     return pigeonVar_replyValue as Int32List?;
+  }
+
+  Future<Int32List?> getTonalPalettes() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.getTonalPalettes();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_color_ffi.DynamicColorFfiPluginApi.getTonalPalettes$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: true,
+    )
+    ;
+    return pigeonVar_replyValue as Int32List?;
+  }
+
+  Future<bool> isDynamicColorAvailable() async {
+    if (_nativeInteropApi != null) {
+      return _nativeInteropApi.isDynamicColorAvailable();
+    }
+    final pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_color_ffi.DynamicColorFfiPluginApi.isDynamicColorAvailable$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channel = BasicMessageChannel<Object?>(
+      pigeonVar_channelName,
+      pigeonChannelCodec,
+      binaryMessenger: pigeonVar_binaryMessenger,
+    );
+    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
+    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
+    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
+        pigeonVar_replyList,
+        pigeonVar_channelName,
+        isNullValid: false,
+    )
+    ;
+    return pigeonVar_replyValue! as bool;
   }
 }

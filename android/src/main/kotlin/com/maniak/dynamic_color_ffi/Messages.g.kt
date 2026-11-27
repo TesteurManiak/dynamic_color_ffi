@@ -156,6 +156,8 @@ val DynamicColorFfiPluginApiInstances: MutableMap<String, MutableList<DynamicCol
 interface DynamicColorFfiPluginApi {
   /** Returns the current color scheme as a list of integers. */
   fun getCorePalette(): IntArray?
+  fun getTonalPalettes(): IntArray?
+  fun isDynamicColorAvailable(): Boolean
 }
 @Keep
 class DynamicColorFfiPluginApiRegistrar private constructor(private val engineKey: Long) {
@@ -295,6 +297,26 @@ class DynamicColorFfiPluginApiRegistrar private constructor(private val engineKe
     val pigeonVar_api = this.api ?: throw FlutterError("unregistered-instance", "DynamicColorFfiPluginApi has not been registered.")
     try {
       return pigeonVar_api.getCorePalette()
+    } catch (e: FlutterError) {
+      throw FlutterError(e.code, e.message, MessagesPigeonInteropCodec.encodeOrNull(e.details)).apply {
+        stackTrace = e.stackTrace
+      }
+    }
+  }
+  fun getTonalPalettes(): IntArray? {
+    val pigeonVar_api = this.api ?: throw FlutterError("unregistered-instance", "DynamicColorFfiPluginApi has not been registered.")
+    try {
+      return pigeonVar_api.getTonalPalettes()
+    } catch (e: FlutterError) {
+      throw FlutterError(e.code, e.message, MessagesPigeonInteropCodec.encodeOrNull(e.details)).apply {
+        stackTrace = e.stackTrace
+      }
+    }
+  }
+  fun isDynamicColorAvailable(): Boolean {
+    val pigeonVar_api = this.api ?: throw FlutterError("unregistered-instance", "DynamicColorFfiPluginApi has not been registered.")
+    try {
+      return pigeonVar_api.isDynamicColorAvailable()
     } catch (e: FlutterError) {
       throw FlutterError(e.code, e.message, MessagesPigeonInteropCodec.encodeOrNull(e.details)).apply {
         stackTrace = e.stackTrace

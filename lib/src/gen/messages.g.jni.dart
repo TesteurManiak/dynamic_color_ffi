@@ -777,6 +777,66 @@ extension DynamicColorFfiPluginApiRegistrar$$Methods
       _id_get$corePalette.pointer,
     ).object<jni$_.JIntArray?>();
   }
+
+  static final _id_get$tonalPalettes = DynamicColorFfiPluginApiRegistrar._class
+      .instanceMethodId(r'getTonalPalettes', r'()[I');
+
+  static final _get$tonalPalettes =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallObjectMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public fun getTonalPalettes(): kotlin.IntArray?`
+  /// The returned object must be released after use, by calling the [release] method.
+  jni$_.JIntArray? get tonalPalettes {
+    final _$$selfRef = reference;
+    return _get$tonalPalettes(
+      _$$selfRef.nonNullPointer,
+      _id_get$tonalPalettes.pointer,
+    ).object<jni$_.JIntArray?>();
+  }
+
+  static final _id_get$isDynamicColorAvailable =
+      DynamicColorFfiPluginApiRegistrar._class.instanceMethodId(
+        r'isDynamicColorAvailable',
+        r'()Z',
+      );
+
+  static final _get$isDynamicColorAvailable =
+      jni$_.ProtectedJniExtensions.lookup<
+            jni$_.NativeFunction<
+              jni$_.JniResult Function(
+                jni$_.Pointer<jni$_.Void>,
+                jni$_.JMethodIDPtr,
+              )
+            >
+          >('globalEnv_CallBooleanMethod')
+          .asFunction<
+            jni$_.JniResult Function(
+              jni$_.Pointer<jni$_.Void>,
+              jni$_.JMethodIDPtr,
+            )
+          >();
+
+  /// from: `public fun isDynamicColorAvailable(): kotlin.Boolean`
+  core$_.bool get isDynamicColorAvailable {
+    final _$$selfRef = reference;
+    return _get$isDynamicColorAvailable(
+      _$$selfRef.nonNullPointer,
+      _id_get$isDynamicColorAvailable.pointer,
+    ).boolean;
+  }
 }
 
 final class $DynamicColorFfiPluginApiRegistrar$Type$

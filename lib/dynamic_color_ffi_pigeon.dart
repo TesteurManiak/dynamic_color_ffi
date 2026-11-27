@@ -27,6 +27,37 @@ class PigeonDynamicColorFfi extends DynamicColorFfiPlatform {
     );
   }
 
+  @override
+  List<TonalPalette>? getTonalPalettes() {
+    final colors = _hostApi?.getTonalPalettes()?.toList();
+    if (colors == null) return null;
+
+    assert(
+      colors.length % TonalPalette.commonSize == 0,
+      'Received a list of colors that can\'t be formatted into tonal palettes',
+    );
+
+    // We split the entire color list into their respective tonal palettes.
+    final palettes = <TonalPalette>[];
+    for (
+      int offset = 0;
+      offset + TonalPalette.commonSize <= colors.length;
+      offset += TonalPalette.commonSize
+    ) {
+      palettes.add(
+        TonalPalette.fromList(
+          colors.sublist(offset, offset + TonalPalette.commonSize),
+        ),
+      );
+    }
+
+    return palettes;
+  }
+
+  @override
+  bool isDynamicColorAvailable() =>
+      _hostApi?.isDynamicColorAvailable() ?? false;
+
   /// Returns a partition from a list.
   ///
   /// For example, given a list with 2 partitions of size 3.

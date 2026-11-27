@@ -332,4 +332,31 @@ class _DynamicColorFfiPluginApiForNativeInterop implements DynamicColorFfiPlugin
     }
   }
 
+  @override
+  Int32List? getTonalPalettes() {
+    try {
+      if (_jniApi != null) {
+        final JIntArray? pigeonVar_res = _jniApi.tonalPalettes;
+        return _jIntArrayToDart(pigeonVar_res, release: true);
+      } else {
+        throw Exception('No JNI or FFI api available');
+      }
+    } on JThrowable catch (e) {
+      throw _wrapJniException(e);
+    }
+  }
+
+  @override
+  bool isDynamicColorAvailable() {
+    try {
+      if (_jniApi != null) {
+        return _jniApi.isDynamicColorAvailable;
+      } else {
+        throw Exception('No JNI or FFI api available');
+      }
+    } on JThrowable catch (e) {
+      throw _wrapJniException(e);
+    }
+  }
+
 }

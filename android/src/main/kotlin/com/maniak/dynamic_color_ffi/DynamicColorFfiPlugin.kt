@@ -24,6 +24,41 @@ class DynamicColorFfiPlugin :
         return null
     }
 
+    override fun getTonalPalettes(): IntArray? {
+        if (DynamicColors.isDynamicColorAvailable()) {
+            return getTonalPalette(binding.applicationContext.resources)
+        }
+        return null
+    }
+
+    override fun isDynamicColorAvailable(): Boolean {
+        return DynamicColors.isDynamicColorAvailable()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.S)
+    private fun getTonalPalette(resources: Resources): IntArray {
+        return getColorPalette(resources) + if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            intArrayOf(
+                // Error tonal palette.
+                resources.getColor(android.R.color.system_error_1000, null),
+                resources.getColor(android.R.color.system_error_900, null),
+                resources.getColor(android.R.color.system_error_800, null),
+                resources.getColor(android.R.color.system_error_700, null),
+                resources.getColor(android.R.color.system_error_600, null),
+                resources.getColor(android.R.color.system_error_500, null),
+                resources.getColor(android.R.color.system_error_400, null),
+                resources.getColor(android.R.color.system_error_300, null),
+                resources.getColor(android.R.color.system_error_200, null),
+                resources.getColor(android.R.color.system_error_100, null),
+                resources.getColor(android.R.color.system_error_50, null),
+                resources.getColor(android.R.color.system_error_10, null),
+                resources.getColor(android.R.color.system_error_0, null),
+            )
+        } else {
+            intArrayOf()
+        }
+    }
+
     @RequiresApi(Build.VERSION_CODES.S)
     private fun getColorPalette(resources: Resources): IntArray {
         return intArrayOf(
