@@ -2,7 +2,7 @@ import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_color_utilities/palettes/core_palettes.dart';
 import 'package:material_ui/material_ui.dart';
 
-extension CorePaletteToColorScheme on CorePalettes {
+extension CorePalettesToColorScheme on CorePalettes {
   /// Create a [ColorScheme] from the given `palette` obtained from the Android
   /// OS.
   ColorScheme toColorScheme({Brightness brightness = .light}) {
