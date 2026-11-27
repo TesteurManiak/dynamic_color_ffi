@@ -749,11 +749,10 @@ extension DynamicColorFfiPluginApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_get$platformVersion = DynamicColorFfiPluginApiRegistrar
-      ._class
-      .instanceMethodId(r'getPlatformVersion', r'()Ljava/lang/String;');
+  static final _id_get$corePalette = DynamicColorFfiPluginApiRegistrar._class
+      .instanceMethodId(r'getCorePalette', r'()[I');
 
-  static final _get$platformVersion =
+  static final _get$corePalette =
       jni$_.ProtectedJniExtensions.lookup<
             jni$_.NativeFunction<
               jni$_.JniResult Function(
@@ -769,14 +768,14 @@ extension DynamicColorFfiPluginApiRegistrar$$Methods
             )
           >();
 
-  /// from: `public fun getPlatformVersion(): kotlin.String`
+  /// from: `public fun getCorePalette(): kotlin.IntArray?`
   /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JString get platformVersion {
+  jni$_.JIntArray? get corePalette {
     final _$$selfRef = reference;
-    return _get$platformVersion(
+    return _get$corePalette(
       _$$selfRef.nonNullPointer,
-      _id_get$platformVersion.pointer,
-    ).object<jni$_.JString>();
+      _id_get$corePalette.pointer,
+    ).object<jni$_.JIntArray?>();
   }
 }
 

@@ -80,7 +80,7 @@ abstract class DynamicColorFfiPluginApiForNativeInterop {
   static DynamicColorFfiPluginApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
       pigeon_native.pigeon_getInstance_DynamicColorFfiPluginApi(channelName: channelName);
 
-  String getPlatformVersion();
+  Int32List? getCorePalette();
 }
 
 class DynamicColorFfiPluginApi {
@@ -134,12 +134,12 @@ class DynamicColorFfiPluginApi {
 
   final DynamicColorFfiPluginApiForNativeInterop? _nativeInteropApi;
 
-  /// Returns the system version of the host platform.
-  Future<String> getPlatformVersion() async {
+  /// Returns the current color scheme as a list of integers.
+  Future<Int32List?> getCorePalette() async {
     if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getPlatformVersion();
+      return _nativeInteropApi.getCorePalette();
     }
-    final pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_color_ffi.DynamicColorFfiPluginApi.getPlatformVersion$pigeonVar_messageChannelSuffix';
+    final pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_color_ffi.DynamicColorFfiPluginApi.getCorePalette$pigeonVar_messageChannelSuffix';
     final pigeonVar_channel = BasicMessageChannel<Object?>(
       pigeonVar_channelName,
       pigeonChannelCodec,
@@ -150,9 +150,9 @@ class DynamicColorFfiPluginApi {
     final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
         pigeonVar_replyList,
         pigeonVar_channelName,
-        isNullValid: false,
+        isNullValid: true,
     )
     ;
-    return pigeonVar_replyValue! as String;
+    return pigeonVar_replyValue as Int32List?;
   }
 }

@@ -25,6 +25,6 @@ import 'package:pigeon/pigeon.dart';
 )
 @HostApi()
 abstract class DynamicColorFfiPluginApi {
-  /// Returns the system version of the host platform.
-  String getPlatformVersion();
+  /// Returns the current color scheme as a list of integers.
+  Int32List? getCorePalette();
 }

@@ -319,11 +319,11 @@ class _DynamicColorFfiPluginApiForNativeInterop implements DynamicColorFfiPlugin
   late final jni_bridge.DynamicColorFfiPluginApiRegistrar? _jniApi;
 
   @override
-  String getPlatformVersion() {
+  Int32List? getCorePalette() {
     try {
       if (_jniApi != null) {
-        final JString pigeonVar_res = _jniApi.platformVersion;
-        return pigeonVar_res.toDartString(releaseOriginal: true);
+        final JIntArray? pigeonVar_res = _jniApi.corePalette;
+        return _jIntArrayToDart(pigeonVar_res, release: true);
       } else {
         throw Exception('No JNI or FFI api available');
       }

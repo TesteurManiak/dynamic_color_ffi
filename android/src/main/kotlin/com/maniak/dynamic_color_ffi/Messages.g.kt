@@ -154,8 +154,8 @@ private object MessagesPigeonInteropCodec : MessagesPigeonCodec() {
 val DynamicColorFfiPluginApiInstances: MutableMap<String, MutableList<DynamicColorFfiPluginApiRegistrar>> = mutableMapOf()
 @Keep
 interface DynamicColorFfiPluginApi {
-  /** Returns the system version of the host platform. */
-  fun getPlatformVersion(): String
+  /** Returns the current color scheme as a list of integers. */
+  fun getCorePalette(): IntArray?
 }
 @Keep
 class DynamicColorFfiPluginApiRegistrar private constructor(private val engineKey: Long) {
@@ -291,10 +291,10 @@ class DynamicColorFfiPluginApiRegistrar private constructor(private val engineKe
     }
   }
 
-  fun getPlatformVersion(): String {
+  fun getCorePalette(): IntArray? {
     val pigeonVar_api = this.api ?: throw FlutterError("unregistered-instance", "DynamicColorFfiPluginApi has not been registered.")
     try {
-      return pigeonVar_api.getPlatformVersion()
+      return pigeonVar_api.getCorePalette()
     } catch (e: FlutterError) {
       throw FlutterError(e.code, e.message, MessagesPigeonInteropCodec.encodeOrNull(e.details)).apply {
         stackTrace = e.stackTrace
