@@ -8,15 +8,10 @@ class PigeonDynamicColorFfi extends DynamicColorFfiPlatform {
   /// Creates a new plugin implementation instance.
   PigeonDynamicColorFfi({
     @visibleForTesting DynamicColorFfiPluginApiForNativeInterop? api,
-  }) : _hostApi =
-           api ??
-           DynamicColorFfiPluginApiForNativeInterop.getInstance() ??
-           (throw ArgumentError('No NearbyHostApi instance is registered.'));
+  }) : _hostApi = api ?? DynamicColorFfiPluginApiForNativeInterop.getInstance();
 
-  final DynamicColorFfiPluginApiForNativeInterop _hostApi;
+  final DynamicColorFfiPluginApiForNativeInterop? _hostApi;
 
   @override
-  Future<String?> getPlatformVersion() async {
-    return _hostApi.getPlatformVersion();
-  }
+  String? getPlatformVersion() => _hostApi?.getPlatformVersion();
 }

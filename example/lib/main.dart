@@ -33,7 +33,7 @@ class _MyAppState extends State<MyApp> {
     // We also handle the message potentially returning null.
     try {
       platformVersion =
-          await _dynamicColorFfiPlugin.getPlatformVersion() ??
+          _dynamicColorFfiPlugin.getPlatformVersion() ??
           'Unknown platform version';
     } on PlatformException catch (e, s) {
       log('Failed to get platform version', error: e, stackTrace: s);

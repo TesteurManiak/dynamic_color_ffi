@@ -23,7 +23,5 @@ abstract class DynamicColorFfiPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError('platformVersion() has not been implemented.');
-  }
+  String? getPlatformVersion() => null;
 }
