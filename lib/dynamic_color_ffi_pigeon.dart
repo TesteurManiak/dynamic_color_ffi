@@ -1,16 +1,19 @@
+import 'package:dynamic_color_ffi/dynamic_color_ffi_platform_interface.dart';
+import 'package:dynamic_color_ffi/src/gen/messages.g.dart';
 import 'package:flutter/foundation.dart';
-
-import 'dynamic_color_ffi_platform_interface.dart';
-import 'src/messages.g.dart';
 
 /// An implementation of [DynamicColorFfiPlatform] that uses Pigeon, for
 /// non-web platforms.
 class PigeonDynamicColorFfi extends DynamicColorFfiPlatform {
   /// Creates a new plugin implementation instance.
-  PigeonDynamicColorFfi({@visibleForTesting DynamicColorFfiPluginApi? api})
-    : _hostApi = api ?? DynamicColorFfiPluginApi();
+  PigeonDynamicColorFfi({
+    @visibleForTesting DynamicColorFfiPluginApiForNativeInterop? api,
+  }) : _hostApi =
+           api ??
+           DynamicColorFfiPluginApiForNativeInterop.getInstance() ??
+           (throw ArgumentError('No NearbyHostApi instance is registered.'));
 
-  final DynamicColorFfiPluginApi _hostApi;
+  final DynamicColorFfiPluginApiForNativeInterop _hostApi;
 
   @override
   Future<String?> getPlatformVersion() async {

@@ -6,13 +6,16 @@ import io.flutter.embedding.engine.plugins.FlutterPlugin
 class DynamicColorFfiPlugin :
     FlutterPlugin,
     DynamicColorFfiPluginApi {
+    private lateinit var binding: FlutterPlugin.FlutterPluginBinding
+
     override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
-        DynamicColorFfiPluginApi.setUp(flutterPluginBinding.binaryMessenger, this)
+        this.binding = flutterPluginBinding
+        DynamicColorFfiPluginApiRegistrar().register(this, binding)
     }
 
     override fun getPlatformVersion(): String = "Android ${android.os.Build.VERSION.RELEASE}"
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
-        DynamicColorFfiPluginApi.setUp(binding.binaryMessenger, null)
+        DynamicColorFfiPluginApiRegistrar().unregister(this, binding)
     }
 }

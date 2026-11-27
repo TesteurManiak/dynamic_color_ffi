@@ -21,9 +21,6 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   pigeon: ^30.0.4
   jnigen: ^1.1.1
-  path: ^1.9.1
-  pub_semver: ^2.2.1
-  ffigen: ^23.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

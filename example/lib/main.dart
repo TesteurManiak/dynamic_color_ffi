@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
-
 import 'dart:async';
+import 'dart:developer';
 
-import 'package:flutter/services.dart';
 import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -35,7 +35,8 @@ class _MyAppState extends State<MyApp> {
       platformVersion =
           await _dynamicColorFfiPlugin.getPlatformVersion() ??
           'Unknown platform version';
-    } on PlatformException {
+    } on PlatformException catch (e, s) {
+      log('Failed to get platform version', error: e, stackTrace: s);
       platformVersion = 'Failed to get platform version.';
     }
 
