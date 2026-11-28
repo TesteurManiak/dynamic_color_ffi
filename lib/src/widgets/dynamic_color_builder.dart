@@ -1,5 +1,4 @@
 import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
-import 'package:dynamic_color_ffi/src/dynamic_color_scheme_factory.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
