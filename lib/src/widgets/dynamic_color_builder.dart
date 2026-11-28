@@ -1,17 +1,31 @@
 import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
+import 'package:dynamic_color_ffi/src/dynamic_color_scheme_factory.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 typedef DynamicColorBuilderCallback = Widget Function(
-  ColorScheme? lightDynamic,
-  ColorScheme? darkDynamic,
+  DynamicSchemeFactory? schemes,
 );
 
 class DynamicColorBuilder extends StatefulWidget {
-  const new({required this.builder, super.key});
+  const new({required this.builder, this.themeVariant = .tonalSpot, super.key});
 
-  /// Builds the child widget of this widget, providing a light and dark [ColorScheme].
+  /// Tweaks how the dynamic colors are rendered.
+  ///
+  /// Will not work strictly as intended using [DynamicSchemeVariant.fidelity]
+  /// on Android. Since we do not have access to the source color coming from
+  /// the wallpaper, we instead use the `primary` color as a replacement, colors
+  /// may be different than from the spec.
+  ///
+  /// On Android, the user may have defined their own variant to tweak the
+  /// colors on their device, this parameter is not exposed to app developers,
+  /// meaning that the user may see different colors in your application than in
+  /// native apps from the OS.
+  final DynamicSchemeVariant themeVariant;
+
+  /// Builds the child widget of this widget, providing a light and dark
+  /// [ColorScheme].
   ///
   /// The [ColorScheme]s will be null if dynamic color is not supported on the
   /// platform, or if the OS has yet to respond.
@@ -24,8 +38,7 @@ class DynamicColorBuilder extends StatefulWidget {
 class _DynamicColorBuilderState extends State<DynamicColorBuilder> {
   final _dynamicColorFfiPlugin = DynamicColorFfi();
 
-  ColorScheme? _light;
-  ColorScheme? _dark;
+  DynamicSchemeFactory? _factory;
 
   @override
   void initState() {
@@ -35,13 +48,15 @@ class _DynamicColorBuilderState extends State<DynamicColorBuilder> {
 
   void initPlatformState() {
     try {
-      final corePalette = _dynamicColorFfiPlugin.getCorePalette();
-      if (corePalette == null) return;
-      if (kDebugMode) debugPrint('dynamic_color: Core palette detected.');
+      final tonalPalettes = _dynamicColorFfiPlugin.getTonalPalettes();
+      if (tonalPalettes == null) return;
+      if (kDebugMode) debugPrint('dynamic_color: Tonal palettes detected.');
 
       setState(() {
-        _light = corePalette.toColorScheme();
-        _dark = corePalette.toColorScheme(brightness: .dark);
+        _factory = ColorPaletteSchemeFactory(
+          tonalPalettes: tonalPalettes,
+          variant: widget.themeVariant,
+        );
       });
       return;
     } on PlatformException {
@@ -56,6 +71,6 @@ class _DynamicColorBuilderState extends State<DynamicColorBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.builder(_light, _dark);
+    return widget.builder(_factory);
   }
 }

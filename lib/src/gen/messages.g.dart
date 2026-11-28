@@ -80,8 +80,6 @@ abstract class DynamicColorFfiPluginApiForNativeInterop {
   static DynamicColorFfiPluginApiForNativeInterop? getInstance({String channelName = defaultInstanceName}) =>
       pigeon_native.pigeon_getInstance_DynamicColorFfiPluginApi(channelName: channelName);
 
-  Int32List? getCorePalette();
-
   Int32List? getTonalPalettes();
 
   bool isDynamicColorAvailable();
@@ -137,28 +135,6 @@ class DynamicColorFfiPluginApi {
   final String pigeonVar_messageChannelSuffix;
 
   final DynamicColorFfiPluginApiForNativeInterop? _nativeInteropApi;
-
-  /// Returns the current color scheme as a list of integers.
-  Future<Int32List?> getCorePalette() async {
-    if (_nativeInteropApi != null) {
-      return _nativeInteropApi.getCorePalette();
-    }
-    final pigeonVar_channelName = 'dev.flutter.pigeon.dynamic_color_ffi.DynamicColorFfiPluginApi.getCorePalette$pigeonVar_messageChannelSuffix';
-    final pigeonVar_channel = BasicMessageChannel<Object?>(
-      pigeonVar_channelName,
-      pigeonChannelCodec,
-      binaryMessenger: pigeonVar_binaryMessenger,
-    );
-    final Future<Object?> pigeonVar_sendFuture = pigeonVar_channel.send(null);
-    final pigeonVar_replyList = await pigeonVar_sendFuture as List<Object?>?;
-    final Object? pigeonVar_replyValue = _extractReplyValueOrThrow(
-        pigeonVar_replyList,
-        pigeonVar_channelName,
-        isNullValid: true,
-    )
-    ;
-    return pigeonVar_replyValue as Int32List?;
-  }
 
   Future<Int32List?> getTonalPalettes() async {
     if (_nativeInteropApi != null) {

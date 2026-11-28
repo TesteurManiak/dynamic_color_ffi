@@ -25,9 +25,6 @@ import 'package:pigeon/pigeon.dart';
 )
 @HostApi()
 abstract class DynamicColorFfiPluginApi {
-  /// Returns the current color scheme as a list of integers.
-  Int32List? getCorePalette();
-
   Int32List? getTonalPalettes();
 
   bool isDynamicColorAvailable();

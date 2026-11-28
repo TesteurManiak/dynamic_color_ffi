@@ -22,7 +22,10 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return DynamicColorBuilder(
-      builder: (lightDynamic, darkDynamic) {
+      builder: (schemes) {
+        final lightDynamic = schemes?.light;
+        final darkDynamic = schemes?.dark;
+
         return ValueListenableBuilder(
           valueListenable: _isDarkNotifier,
           builder: (context, isDark, child) {

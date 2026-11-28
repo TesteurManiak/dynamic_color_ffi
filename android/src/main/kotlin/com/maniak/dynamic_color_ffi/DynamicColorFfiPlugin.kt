@@ -17,13 +17,6 @@ class DynamicColorFfiPlugin :
         DynamicColorFfiPluginApiRegistrar().register(this, binding)
     }
 
-    override fun getCorePalette(): IntArray? {
-        if (DynamicColors.isDynamicColorAvailable()) {
-            return getColorPalette(binding.applicationContext.resources)
-        }
-        return null
-    }
-
     override fun getTonalPalettes(): IntArray? {
         if (DynamicColors.isDynamicColorAvailable()) {
             return getTonalPalette(binding.applicationContext.resources)

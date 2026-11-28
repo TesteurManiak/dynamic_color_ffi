@@ -749,35 +749,6 @@ extension DynamicColorFfiPluginApiRegistrar$$Methods
     ).check();
   }
 
-  static final _id_get$corePalette = DynamicColorFfiPluginApiRegistrar._class
-      .instanceMethodId(r'getCorePalette', r'()[I');
-
-  static final _get$corePalette =
-      jni$_.ProtectedJniExtensions.lookup<
-            jni$_.NativeFunction<
-              jni$_.JniResult Function(
-                jni$_.Pointer<jni$_.Void>,
-                jni$_.JMethodIDPtr,
-              )
-            >
-          >('globalEnv_CallObjectMethod')
-          .asFunction<
-            jni$_.JniResult Function(
-              jni$_.Pointer<jni$_.Void>,
-              jni$_.JMethodIDPtr,
-            )
-          >();
-
-  /// from: `public fun getCorePalette(): kotlin.IntArray?`
-  /// The returned object must be released after use, by calling the [release] method.
-  jni$_.JIntArray? get corePalette {
-    final _$$selfRef = reference;
-    return _get$corePalette(
-      _$$selfRef.nonNullPointer,
-      _id_get$corePalette.pointer,
-    ).object<jni$_.JIntArray?>();
-  }
-
   static final _id_get$tonalPalettes = DynamicColorFfiPluginApiRegistrar._class
       .instanceMethodId(r'getTonalPalettes', r'()[I');
 
