@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dynamic_color_ffi/src/extensions/dynamic_scheme_to_color_scheme.dart';
 import 'package:dynamic_color_ffi/src/extensions/variant_to_dynamic_scheme_variant.dart';
 import 'package:flutter/foundation.dart';
@@ -86,10 +88,11 @@ class const AccentColorSchemeFactory({
     assert(constructor != null, 'Unknown constructor for variant $variant.');
 
     if (constructor == null && kDebugMode) {
-      debugPrint(
+      log(
         'dynamic_color: Could not create a color scheme with color variant '
         '$variant. Defaulting to [DynamicSchemeVariant.tonalSpot]. Please '
         'update the package or open an issue.',
+        name: 'dynamic_color_ffi',
       );
     }
 

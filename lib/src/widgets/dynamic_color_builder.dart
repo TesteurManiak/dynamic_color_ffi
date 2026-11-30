@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dynamic_color_ffi/dynamic_color_ffi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -49,7 +51,12 @@ class _DynamicColorBuilderState extends State<DynamicColorBuilder> {
     try {
       final tonalPalettes = _dynamicColorFfiPlugin.getTonalPalettes();
       if (tonalPalettes == null) return;
-      if (kDebugMode) debugPrint('dynamic_color: Tonal palettes detected.');
+      if (kDebugMode) {
+        log(
+          'dynamic_color: Tonal palettes detected.',
+          name: 'dynamic_color_ffi',
+        );
+      }
 
       setState(() {
         _factory = ColorPaletteSchemeFactory(
@@ -58,13 +65,21 @@ class _DynamicColorBuilderState extends State<DynamicColorBuilder> {
         );
       });
       return;
-    } on PlatformException {
+    } on PlatformException catch (e, s) {
       if (kDebugMode) {
-        debugPrint('dynamic_color: Failed to obtain core palette.');
+        log(
+          'dynamic_color: Failed to obtain core palette.',
+          error: e,
+          stackTrace: s,
+          name: 'dynamic_color_ffi',
+        );
       }
     }
     if (kDebugMode) {
-      debugPrint('dynamic_color: Dynamic color not detected on this device.');
+      log(
+        'dynamic_color: Dynamic color not detected on this device.',
+        name: 'dynamic_color_ffi',
+      );
     }
   }
 
