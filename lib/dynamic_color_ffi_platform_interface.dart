@@ -24,7 +24,7 @@ abstract class DynamicColorFfiPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  List<TonalPalette>? getTonalPalettes() => null;
+  List<TonalPalette>? getTonalPalettes() => throw UnimplementedError();
 
-  bool isDynamicColorAvailable() => false;
+  bool isDynamicColorAvailable() => throw UnimplementedError();
 }
