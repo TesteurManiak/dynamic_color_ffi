@@ -20,7 +20,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  pigeon: ^30.0.4
+  pigeon: ">=30.0.4 <32.0.0"
   jnigen: ^1.1.1
 
 # For information on the generic Dart part of this file, see the
